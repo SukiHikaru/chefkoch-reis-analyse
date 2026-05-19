@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chefkoch Trend-Radar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-md">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">🔥 Reis Rezepte im Trends</h1>
+        <p class="text-gray-500 text-center mb-6">Die Top 5 Rezepte nach Anzahl der Bewertungen (Datenquelle: Chefkoch API)</p>
+        
+        <div class="mb-8">
+            <canvas id="trendsChart" width="400" height="180"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Die Daten werden von FastAPI direkt in diese Variablen injiziert
+        const rezepte = JSON.parse('{{ rezepte_namen | tojson | safe }}');
+        const bewertungen = JSON.parse('{{ rezepte_stimmen | tojson | safe }}');
+
+        // Chart.js Konfiguration für ein horizontales Balkendiagramm
+        const ctx = document.getElementById('trendsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: rezepte,
+                datasets: [{
+                    label: 'Anzahl der Bewertungen',
+                    data: bewertungen,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Macht das Diagramm horizontal
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

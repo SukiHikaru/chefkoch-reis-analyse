@@ -1,0 +1,11 @@
+# Python-Cache (wichtig, damit das Repo sauber bleibt)
+__pycache__/
+*.pyc
+
+# IDE-Einstellungen
+.vscode/
+.idea/
+
+# Optionale virtuelle Umgebungen (falls du mal eine anlegst)
+venv/
+.venv/
